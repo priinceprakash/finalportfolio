@@ -3,110 +3,557 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <meta
+      name="description"
+      content="Prince Prakash — Web Developer portfolio showcasing projects and contact information."
+    />
+    <title>Prince Prakash | Web Developer</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#22d3ee",
+              dark: "#020617",
+            },
+          },
+        },
+      };
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
 
-  <body class="bg-slate-950 text-white">
-    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <h1 class="text-2xl font-bold text-cyan-400">MyPortfolio</h1>
+  <body class="bg-slate-950 text-white antialiased">
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between"
+      >
+        <a href="#hero" class="text-xl sm:text-2xl font-bold text-cyan-400">
+          MyPortfolio
+        </a>
 
-        <ul class="flex gap-6 text-sm md:text-base">
-          <li><a href="#hero" class="hover:text-cyan-400">Home</a></li>
-          <li><a href="#about" class="hover:text-cyan-400">About</a></li>
-          <li><a href="#projects" class="hover:text-cyan-400">Projects</a></li>
-          <li><a href="#contact" class="hover:text-cyan-400">Contact</a></li>
+        <!-- Desktop nav -->
+        <ul class="hidden md:flex gap-6 lg:gap-8 text-sm lg:text-base font-medium">
+          <li><a href="#hero" class="hover:text-cyan-400 transition-colors">Home</a></li>
+          <li><a href="#about" class="hover:text-cyan-400 transition-colors">About</a></li>
+          <li><a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a></li>
+          <li><a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a></li>
         </ul>
+
+        <!-- Mobile menu button -->
+        <button
+          id="menu-btn"
+          type="button"
+          class="md:hidden p-2 rounded-lg border border-slate-700 hover:border-cyan-400 transition-colors"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              id="menu-icon-open"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+            <path
+              id="menu-icon-close"
+              class="hidden"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
       </nav>
+
+      <!-- Mobile nav -->
+      <ul
+        id="mobile-menu"
+        class="hidden md:hidden flex-col gap-4 px-4 pb-4 text-sm font-medium border-t border-slate-800"
+      >
+        <li><a href="#hero" class="block py-2 hover:text-cyan-400 transition-colors">Home</a></li>
+        <li><a href="#about" class="block py-2 hover:text-cyan-400 transition-colors">About</a></li>
+        <li><a href="#projects" class="block py-2 hover:text-cyan-400 transition-colors">Projects</a></li>
+        <li><a href="#contact" class="block py-2 hover:text-cyan-400 transition-colors">Contact</a></li>
+      </ul>
     </header>
 
-    <section id="hero" class="min-h-screen flex items-center justify-center px-6">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
-            Hi, I'm <span class="text-cyan-400">Prince Prakash</span>
-          </h1>
+    <main>
+      <!-- Hero -->
+      <section
+        id="hero"
+        class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-16 sm:py-20"
+      >
+        <div
+          class="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center"
+        >
+          <div class="flex flex-col order-2 md:order-1 text-center md:text-left">
+            <p
+              class="text-cyan-400 font-semibold text-sm sm:text-base uppercase tracking-widest mb-3 sm:mb-4"
+            >
+              Hello, I'm
+            </p>
 
-          <p class="text-slate-300 text-lg mb-8">
-            Aspiring Web Developer passionate about building beautiful and responsive websites.
-          </p>
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4 sm:mb-6"
+            >
+              Prince Prakash
+            </h1>
 
-          <div class="flex gap-4">
-            <a href="#projects" class="bg-cyan-400 text-black px-6 py-3 rounded-xl font-semibold">
-              View Projects
-            </a>
+            <p
+              class="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-300 mb-4 sm:mb-6"
+            >
+              Web Developer
+            </p>
 
-            <a href="#contact" class="border border-cyan-400 text-cyan-400 px-6 py-3 rounded-xl">
-              Contact Me
-            </a>
-          </div>
-        </div>
+            <p
+              class="text-slate-400 text-base sm:text-lg lg:text-xl leading-relaxed mb-8 sm:mb-10 max-w-xl mx-auto md:mx-0"
+            >
+              I craft clean, responsive web experiences that turn ideas into
+              polished digital products.
+            </p>
 
-        <div class="flex justify-center">
-          <img
-            src="assets/profile-placeholder.jpg"
-            alt="Profile"
-            class="w-72 h-72 object-cover rounded-full border-4 border-cyan-400 shadow-2xl"
-          />
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="py-24 px-6 bg-slate-900">
-      <div class="max-w-5xl mx-auto text-center">
-        <h2 class="text-4xl font-bold mb-8 text-cyan-400">About Me</h2>
-
-        <p class="text-slate-300 text-lg leading-8 max-w-3xl mx-auto">
-          I enjoy creating modern websites using HTML, CSS, and Tailwind CSS.
-        </p>
-      </div>
-    </section>
-
-    <section id="projects" class="py-24 px-6">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-4xl font-bold text-center mb-14 text-cyan-400">
-          Projects
-        </h2>
-
-        <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-            <img src="assets/project-1.png" alt="Project" class="w-full h-52 object-cover" />
-
-            <div class="p-6">
-              <h3 class="text-2xl font-semibold mb-3">Project One</h3>
-
-              <p class="text-slate-400 mb-4">
-                A responsive website built using HTML, CSS, and Tailwind.
-              </p>
-
-              <a href="#" class="text-cyan-400 hover:underline">
-                View Project
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+            >
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center bg-cyan-400 text-slate-950 px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold hover:bg-cyan-300 transition-colors"
+              >
+                View Projects
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center border-2 border-cyan-400 text-cyan-400 px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-semibold hover:bg-cyan-400/10 transition-colors"
+              >
+                Contact Me
               </a>
             </div>
           </div>
+
+          <div class="flex justify-center order-1 md:order-2">
+            <div
+              class="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center border-4 border-cyan-400 shadow-2xl shadow-cyan-400/20"
+              role="img"
+              aria-label="Prince Prakash profile placeholder"
+            >
+              <span class="text-5xl sm:text-6xl lg:text-7xl font-bold text-slate-950">
+                PP
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 bg-slate-900">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-10 sm:mb-14 lg:mb-16">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cyan-400 mb-4">
+              About Me
+            </h2>
+            <div class="w-16 h-1 bg-cyan-400 mx-auto rounded-full"></div>
+          </div>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start"
+          >
+            <div class="space-y-4 sm:space-y-6">
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                I'm an aspiring web developer with a passion for building
+                modern, user-friendly websites. I enjoy turning complex problems
+                into simple, elegant solutions using semantic HTML, Tailwind CSS,
+                and JavaScript.
+              </p>
+              <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+                When I'm not coding, I'm exploring new design trends, learning
+                new frameworks, and contributing to personal projects that
+                sharpen my skills.
+              </p>
+            </div>
+
+            <div>
+              <h3 class="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
+                Skills &amp; Tools
+              </h3>
+              <div class="flex flex-wrap gap-2 sm:gap-3">
+                <span
+                  class="px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base bg-slate-800 border border-slate-700 rounded-lg"
+                  >HTML5</span
+                >
+                <span
+                  class="px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base bg-slate-800 border border-slate-700 rounded-lg"
+                  >CSS3</span
+                >
+                <span
+                  class="px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base bg-slate-800 border border-slate-700 rounded-lg"
+                  >Tailwind CSS</span
+                >
+                <span
+                  class="px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base bg-slate-800 border border-slate-700 rounded-lg"
+                  >JavaScript</span
+                >
+                <span
+                  class="px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base bg-slate-800 border border-slate-700 rounded-lg"
+                  >Responsive Design</span
+                >
+                <span
+                  class="px-3 sm:px-4 py-1.5 sm:py-2 text-sm sm:text-base bg-slate-800 border border-slate-700 rounded-lg"
+                  >Git</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-10 sm:mb-14 lg:mb-16">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cyan-400 mb-4">
+              Projects
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+              A selection of work that highlights my approach to design,
+              responsiveness, and clean code.
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          >
+            <!-- Project 1 -->
+            <article
+              class="group bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-400/50 transition-colors"
+            >
+              <div
+                class="h-44 sm:h-52 bg-gradient-to-br from-cyan-500/30 to-blue-600/30 flex items-center justify-center"
+              >
+                <span class="text-4xl font-bold text-cyan-400/60">01</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <h3 class="text-xl sm:text-2xl font-semibold mb-2 sm:mb-3">
+                  Portfolio Website
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base mb-4 leading-relaxed">
+                  A fully responsive personal portfolio built with HTML and
+                  Tailwind CSS, featuring smooth navigation and a mobile-first
+                  layout.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="text-xs sm:text-sm px-2 py-1 bg-slate-800 rounded-md text-cyan-400"
+                    >HTML</span
+                  >
+                  <span class="text-xs sm:text-sm px-2 py-1 bg-slate-800 rounded-md text-cyan-400"
+                    >Tailwind</span
+                  >
+                </div>
+                <a
+                  href="#"
+                  class="inline-flex items-center text-cyan-400 font-medium hover:underline"
+                >
+                  View Project &rarr;
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article
+              class="group bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-400/50 transition-colors"
+            >
+              <div
+                class="h-44 sm:h-52 bg-gradient-to-br from-purple-500/30 to-pink-600/30 flex items-center justify-center"
+              >
+                <span class="text-4xl font-bold text-purple-400/60">02</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <h3 class="text-xl sm:text-2xl font-semibold mb-2 sm:mb-3">
+                  Landing Page
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base mb-4 leading-relaxed">
+                  A conversion-focused landing page with hero sections, feature
+                  grids, and call-to-action blocks optimized for all screen
+                  sizes.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="text-xs sm:text-sm px-2 py-1 bg-slate-800 rounded-md text-cyan-400"
+                    >CSS</span
+                  >
+                  <span class="text-xs sm:text-sm px-2 py-1 bg-slate-800 rounded-md text-cyan-400"
+                    >Flexbox</span
+                  >
+                </div>
+                <a
+                  href="#"
+                  class="inline-flex items-center text-cyan-400 font-medium hover:underline"
+                >
+                  View Project &rarr;
+                </a>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article
+              class="group bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-cyan-400/50 transition-colors md:col-span-2 lg:col-span-1"
+            >
+              <div
+                class="h-44 sm:h-52 bg-gradient-to-br from-emerald-500/30 to-teal-600/30 flex items-center justify-center"
+              >
+                <span class="text-4xl font-bold text-emerald-400/60">03</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <h3 class="text-xl sm:text-2xl font-semibold mb-2 sm:mb-3">
+                  Task Manager App
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base mb-4 leading-relaxed">
+                  A lightweight to-do application with add, complete, and delete
+                  functionality, demonstrating DOM manipulation and local
+                  storage.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="text-xs sm:text-sm px-2 py-1 bg-slate-800 rounded-md text-cyan-400"
+                    >JavaScript</span
+                  >
+                  <span class="text-xs sm:text-sm px-2 py-1 bg-slate-800 rounded-md text-cyan-400"
+                    >Local Storage</span
+                  >
+                </div>
+                <a
+                  href="#"
+                  class="inline-flex items-center text-cyan-400 font-medium hover:underline"
+                >
+                  View Project &rarr;
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 bg-slate-900">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-8 sm:mb-12">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cyan-400 mb-4">
+              Contact Me
+            </h2>
+            <p class="text-slate-400 text-base sm:text-lg">
+              Have a project in mind or want to say hello? Fill out the form
+              below and I'll get back to you.
+            </p>
+          </div>
+
+          <form
+            id="contact-form"
+            class="space-y-5 sm:space-y-6"
+            novalidate
+          >
+            <div>
+              <label for="name" class="block text-sm font-medium text-slate-300 mb-2">
+                Full Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                autocomplete="name"
+                placeholder="John Doe"
+                class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-shadow"
+              />
+              <p id="name-error" class="hidden mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-300 mb-2">
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="john@example.com"
+                class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-shadow"
+              />
+              <p id="email-error" class="hidden mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-sm font-medium text-slate-300 mb-2">
+                Subject
+              </label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                placeholder="Project inquiry"
+                class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-shadow"
+              />
+              <p id="subject-error" class="hidden mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-300 mb-2">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Tell me about your project..."
+                class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-shadow resize-y min-h-[120px]"
+              ></textarea>
+              <p id="message-error" class="hidden mt-1 text-sm text-red-400"></p>
+            </div>
+
+            <div
+              id="form-success"
+              class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm sm:text-base"
+              role="status"
+            >
+              Thank you! Your message has been sent successfully. I'll be in touch soon.
+            </div>
+
+            <button
+              type="submit"
+              class="w-full sm:w-auto bg-cyan-400 text-slate-950 px-8 py-3 sm:py-3.5 rounded-xl font-semibold hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-6 sm:py-8 px-4 sm:px-6">
+      <div
+        class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500"
+      >
+        <p>&copy; 2026 Prince Prakash. All rights reserved.</p>
+        <div class="flex gap-4 sm:gap-6">
+          <a href="#hero" class="hover:text-cyan-400 transition-colors">Back to top</a>
+          <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
         </div>
       </div>
-    </section>
+    </footer>
 
-    <section id="contact" class="py-24 px-6 bg-slate-900">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="text-4xl font-bold text-center mb-12 text-cyan-400">
-          Contact Me
-        </h2>
+    <script>
+      // Mobile menu toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const iconOpen = document.getElementById("menu-icon-open");
+      const iconClose = document.getElementById("menu-icon-close");
 
-        <form class="space-y-6">
-          <input type="text" placeholder="Name" class="w-full px-4 py-3 rounded-xl bg-slate-800" />
-          <input type="email" placeholder="Email" class="w-full px-4 py-3 rounded-xl bg-slate-800" />
-          <textarea rows="5" placeholder="Message" class="w-full px-4 py-3 rounded-xl bg-slate-800"></textarea>
+      menuBtn.addEventListener("click", () => {
+        const isOpen = !mobileMenu.classList.contains("hidden");
+        mobileMenu.classList.toggle("hidden", isOpen);
+        mobileMenu.classList.toggle("flex", !isOpen);
+        iconOpen.classList.toggle("hidden", !isOpen);
+        iconClose.classList.toggle("hidden", isOpen);
+        menuBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
 
-          <button type="submit" class="bg-cyan-400 text-black px-6 py-3 rounded-xl font-semibold">
-            Send Message
-          </button>
-        </form>
-      </div>
-    </section>
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("flex");
+          iconOpen.classList.remove("hidden");
+          iconClose.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Contact form validation & submit
+      const form = document.getElementById("contact-form");
+      const successMsg = document.getElementById("form-success");
+
+      const fields = {
+        name: {
+          el: document.getElementById("name"),
+          error: document.getElementById("name-error"),
+          validate: (v) =>
+            v.trim().length >= 2 || "Please enter your full name (at least 2 characters).",
+        },
+        email: {
+          el: document.getElementById("email"),
+          error: document.getElementById("email-error"),
+          validate: (v) =>
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ||
+            "Please enter a valid email address.",
+        },
+        subject: {
+          el: document.getElementById("subject"),
+          error: document.getElementById("subject-error"),
+          validate: (v) =>
+            v.trim().length >= 3 || "Please enter a subject (at least 3 characters).",
+        },
+        message: {
+          el: document.getElementById("message"),
+          error: document.getElementById("message-error"),
+          validate: (v) =>
+            v.trim().length >= 10 || "Please enter a message (at least 10 characters).",
+        },
+      };
+
+      function showError(field, message) {
+        field.error.textContent = message;
+        field.error.classList.remove("hidden");
+        field.el.classList.add("border-red-500");
+        field.el.setAttribute("aria-invalid", "true");
+      }
+
+      function clearError(field) {
+        field.error.classList.add("hidden");
+        field.el.classList.remove("border-red-500");
+        field.el.removeAttribute("aria-invalid");
+      }
+
+      Object.values(fields).forEach((field) => {
+        field.el.addEventListener("input", () => clearError(field));
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        successMsg.classList.add("hidden");
+
+        let isValid = true;
+        Object.values(fields).forEach((field) => {
+          const result = field.validate(field.el.value);
+          if (result !== true) {
+            showError(field, result);
+            isValid = false;
+          } else {
+            clearError(field);
+          }
+        });
+
+        if (!isValid) return;
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        setTimeout(() => {
+          form.reset();
+          successMsg.classList.remove("hidden");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message";
+          successMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 800);
+      });
+    </script>
   </body>
 </html>
